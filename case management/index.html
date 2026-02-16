@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Management</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="appLayout">
+      <aside class="sideBar">
+        <nav>
+          <ul class="navList">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Cases</a></li>
+            <li><a href="#">Settings</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="mainContent">
+        <header class="mainHeader">
+          <h1>Case Dashboard</h1>
+          <button class="primaryBtn" onclick="openNewCase()">
+            + Create New Case
+          </button>
+        </header>
+
+        <section class="tableSection">
+          <table class="caseTable">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Case Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1024</td>
+                <td>State vs Johnson</td>
+                <td>Criminal</td>
+                <td><span class="statusBadge pending">Pending</span></td>
+                <td>
+                  <button class="actionBtn viewBtn">View</button>
+                  <button class="actionBtn editBtn">Edit</button>
+                  <button class="actionBtn deleteBtn">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>1025</td>
+                <td>Acme Corp Dispute</td>
+                <td>Civil</td>
+                <td><span class="statusBadge completed">Completed</span></td>
+                <td>
+                  <button class="actionBtn viewBtn">View</button>
+                  <button class="actionBtn editBtn">Edit</button>
+                  <button class="actionBtn deleteBtn">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="editDialog">
+      <form class="editForm" method="dialog">
+        <h2 id="dialogTitle">Add Case</h2>
+
+        <label>
+          Case Title
+          <input type="text" id="caseTitle" placeholder="Enter case title" />
+        </label>
+
+        <label>
+          Category
+          <select id="caseCategory">
+            <option>Criminal</option>
+            <option>Civil</option>
+            <option>Insolvency</option>
+          </select>
+        </label>
+
+        <label>
+          Status
+          <select id="caseStatus">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+        </label>
+
+        <div class="dialogActions">
+          <button type="button" class="saveBtn" onclick="saveCase()">
+            Save
+          </button>
+          <button type="button" class="cancelBtn" onclick="editDialog.close()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="new.js"></script>
+  </body>
+</html>
